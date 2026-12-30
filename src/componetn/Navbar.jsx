@@ -1,6 +1,8 @@
 
 import React, { useState, useEffect } from "react";
-import Logo from "../assets/logo.png";
+
+// Logo public folder থেকে load হবে
+const Logo = "/logo.png";
 
 const Navbar = () => {
   const [navScrolled, setNavScrolled] = useState(false);
@@ -13,11 +15,15 @@ const Navbar = () => {
       setNavScrolled(window.scrollY > 50);
     };
 
-    window.addEventListener("scroll", handleScroll, { passive: true });
+    window.addEventListener("scroll", handleScroll, {
+      passive: true,
+    });
 
     handleScroll();
 
-    return () => window.removeEventListener("scroll", handleScroll);
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+    };
   }, []);
 
   useEffect(() => {
@@ -34,16 +40,16 @@ const Navbar = () => {
     if (section) {
       const y =
         section.getBoundingClientRect().top +
-        window.pageYOffset +
+        window.scrollY +
         yOffset;
 
       window.scrollTo({
         top: y,
         behavior: "smooth",
       });
-
-      setMenuOpen(false);
     }
+
+    setMenuOpen(false);
   };
 
   const sections = [
@@ -77,7 +83,10 @@ const Navbar = () => {
             >
               <img
                 src={Logo}
-                alt="Logo"
+                alt="Rongchitro Photography"
+                onError={(e) => {
+                  console.error("Logo image not found:", e.currentTarget.src);
+                }}
                 className={`w-auto object-contain transition-all duration-500 ${
                   navScrolled
                     ? "h-8 sm:h-12"
@@ -101,10 +110,8 @@ const Navbar = () => {
             ))}
           </ul>
 
-          {/* Desktop Buttons */}
+          {/* Desktop Button */}
           <div className="hidden items-center gap-3 md:flex">
-           
-
             <button
               onClick={() => scrollToSection("booking")}
               className="rounded-full bg-gradient-to-r from-[#5b5bff] via-[#7A68F8] to-[#9b59b6] px-6 py-2.5 text-sm font-semibold text-white shadow-lg shadow-purple-500/20 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_0_25px_rgba(122,104,248,0.5)]"
