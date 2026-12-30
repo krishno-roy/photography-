@@ -1,150 +1,187 @@
+
 import React, { useState, useEffect } from "react";
-import Logo from "../assets/Logo.png";
+import Logo from "../assets/logo.png";
 
 const Navbar = () => {
   const [navScrolled, setNavScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
-  const yOffset = -80; // Offset for fixed navbar
 
-  // Detect scroll
+  const yOffset = -100;
+
   useEffect(() => {
-    const handleScroll = () => setNavScrolled(window.scrollY > 50);
-    window.addEventListener("scroll", handleScroll);
+    const handleScroll = () => {
+      setNavScrolled(window.scrollY > 50);
+    };
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
+
+    handleScroll();
+
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  useEffect(() => {
+    document.body.style.overflow = menuOpen ? "hidden" : "";
+
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [menuOpen]);
+
   const scrollToSection = (id) => {
     const section = document.getElementById(id);
+
     if (section) {
-      const y = section.getBoundingClientRect().top + window.pageYOffset + yOffset;
-      window.scrollTo({ top: y, behavior: "smooth" });
-      setMenuOpen(false); // Close mobile menu
+      const y =
+        section.getBoundingClientRect().top +
+        window.pageYOffset +
+        yOffset;
+
+      window.scrollTo({
+        top: y,
+        behavior: "smooth",
+      });
+
+      setMenuOpen(false);
     }
   };
 
-  const sections = ["home", "about", "services", "testimonial", "pricing", "contact"];
+  const sections = [
+    "home",
+    "about",
+    "services",
+    "testimonial",
+    "pricing",
+    "contact",
+  ];
 
   return (
-   <nav
-  className={`fixed top-0 left-0 w-full flex justify-between items-center px-4 sm:px-6 md:px-10 z-50 transition-all duration-700 ${
-    navScrolled
-      ? "backdrop-blur-md bg-[rgba(10,25,49,0.9)] shadow-lg"
-      : "bg-transparent"
-  }`}
->
-      {/* Logo */}
-      <div className="flex items-center gap-2">
-        <button onClick={() => scrollToSection("home")}>
-          <img src={Logo} alt="Logo" className="h-12 sm:h-14 md:h-16" />
-        </button>
-      </div>
-
-      {/* Desktop Menu */}
-      <ul className="hidden md:flex gap-6 text-base md:text-lg font-semibold">
-        {sections.map((section) => (
-          <li key={section}>
+    <>
+      <nav
+        className={`fixed left-0 top-0 z-50 w-full transition-all duration-500 ${
+          navScrolled ? "px-3 pt-3 sm:px-6" : "px-0 pt-0"
+        }`}
+      >
+        <div
+          className={`mx-auto flex items-center justify-between transition-all duration-500 ${
+            navScrolled
+              ? "max-w-[1350px] rounded-full border border-white/15 bg-[#091426]/65 px-5 py-2 shadow-[0_8px_40px_rgba(0,0,0,0.3)] backdrop-blur-2xl sm:px-7"
+              : "w-full border border-transparent bg-transparent px-4 py-3 sm:px-6 md:px-10"
+          }`}
+        >
+          {/* Logo */}
+          <div className="flex items-center gap-2">
             <button
-              onClick={() => scrollToSection(section)}
-              className="hover:text-[#7A68F8] transition py-2 px-3 rounded-lg hover:bg-white/10"
+              onClick={() => scrollToSection("home")}
+              aria-label="Go to homepage"
             >
-              {section.charAt(0).toUpperCase() + section.slice(1)}
+              <img
+                src={Logo}
+                alt="Logo"
+                className={`w-auto object-contain transition-all duration-500 ${
+                  navScrolled
+                    ? "h-8 sm:h-12"
+                    : "h-10 sm:h-20 md:h-24"
+                }`}
+              />
             </button>
-          </li>
-        ))}
-      </ul>
+          </div>
 
-      {/* Buttons (Desktop) */}
-      <div className="hidden md:flex items-center gap-4">
-        <button
-          onClick={() => scrollToSection("audit")}
-          className="relative overflow-hidden py-3 px-7 rounded-full border-2 border-white/80 text-white bg-gradient-to-r from-[#0a1931] to-[#1a2b4d] font-semibold transition-all duration-500 hover:shadow-[0_0_25px_rgba(122,104,248,0.5)] hover:border-[#7A68F8] hover:scale-105 group"
-        >
-          <span className="relative z-10">Free Audit</span>
-          <span className="absolute inset-0 overflow-hidden rounded-full">
-            <span className="absolute -top-8 left-1/2 w-24 h-24 bg-white/30 blur-md opacity-0 rotate-[25deg] group-hover:opacity-100 group-hover:animate-[wind_1.5s_ease-in-out] transition-opacity duration-300" />
-          </span>
-        </button>
+          {/* Desktop Menu */}
+          <ul className="hidden items-center gap-1 text-sm font-semibold text-white md:flex lg:gap-3 lg:text-base">
+            {sections.map((section) => (
+              <li key={section}>
+                <button
+                  onClick={() => scrollToSection(section)}
+                  className="rounded-full px-3 py-2 capitalize transition-all duration-300 hover:bg-white/10 hover:text-[#a99bff] lg:px-4"
+                >
+                  {section}
+                </button>
+              </li>
+            ))}
+          </ul>
 
-        <button
-          onClick={() => scrollToSection("booking")}
-          className="relative py-3 px-7 rounded-full bg-gradient-to-r from-[#5b5bff] via-[#7A68F8] to-[#9b59b6] font-semibold text-white transition-all duration-500 hover:shadow-[0_0_30px_rgba(122,104,248,0.6)] hover:scale-105 hover:from-[#9b59b6] hover:via-[#7A68F8] hover:to-[#5b5bff] group overflow-hidden"
-        >
-          <span className="relative z-10">Book a Call</span>
-          <span className="absolute inset-0 bg-gradient-to-r from-white/20 to-transparent transform -skew-x-12 -translate-x-full group-hover:translate-x-full transition-transform duration-700" />
-        </button>
-      </div>
+          {/* Desktop Buttons */}
+          <div className="hidden items-center gap-3 md:flex">
+           
 
-      {/* Mobile Hamburger */}
-      <div className="md:hidden flex items-center z-[100]">
-        <button
-          onClick={() => setMenuOpen(!menuOpen)}
-          className="focus:outline-none p-2 rounded-lg bg-white/10 backdrop-blur-sm border border-white/20"
-          aria-label="Toggle Menu"
-        >
-          {menuOpen ? (
-            <span className="text-white text-2xl font-bold w-6 h-6 flex items-center justify-center">✕</span>
-          ) : (
-            <div className="space-y-1.5">
-              <span className="block w-6 h-0.5 bg-white transition-all duration-300"></span>
-              <span className="block w-6 h-0.5 bg-white transition-all duration-300"></span>
-              <span className="block w-4 h-0.5 bg-white transition-all duration-300"></span>
-            </div>
-          )}
-        </button>
-      </div>
+            <button
+              onClick={() => scrollToSection("booking")}
+              className="rounded-full bg-gradient-to-r from-[#5b5bff] via-[#7A68F8] to-[#9b59b6] px-6 py-2.5 text-sm font-semibold text-white shadow-lg shadow-purple-500/20 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_0_25px_rgba(122,104,248,0.5)]"
+            >
+              Book a Call
+            </button>
+          </div>
+
+          {/* Mobile Hamburger */}
+          <div className="z-[100] flex items-center md:hidden">
+            <button
+              onClick={() => setMenuOpen(!menuOpen)}
+              className="rounded-xl border border-white/20 bg-white/10 p-2.5 backdrop-blur-md focus:outline-none"
+              aria-label="Toggle Menu"
+              aria-expanded={menuOpen}
+            >
+              {menuOpen ? (
+                <span className="flex h-6 w-6 items-center justify-center text-2xl font-bold text-white">
+                  ✕
+                </span>
+              ) : (
+                <div className="space-y-1.5">
+                  <span className="block h-0.5 w-6 bg-white" />
+                  <span className="block h-0.5 w-6 bg-white" />
+                  <span className="block h-0.5 w-4 bg-white" />
+                </div>
+              )}
+            </button>
+          </div>
+        </div>
+      </nav>
+
+      {/* Mobile Menu Overlay */}
+      <div
+        onClick={() => setMenuOpen(false)}
+        className={`fixed inset-0 z-[80] bg-black/60 backdrop-blur-sm transition-opacity duration-300 md:hidden ${
+          menuOpen
+            ? "pointer-events-auto opacity-100"
+            : "pointer-events-none opacity-0"
+        }`}
+      />
 
       {/* Mobile Menu */}
       <div
-        className={`fixed top-0 right-0 w-80 h-screen bg-gradient-to-b from-[#0a1931] to-[#1a2b4d] backdrop-blur-lg shadow-2xl border-l border-white/10 transform transition-all duration-500 ease-in-out z-[90] overflow-y-auto ${
-          menuOpen ? "translate-x-0 opacity-100" : "translate-x-full opacity-0"
+        className={`fixed right-0 top-0 z-[90] h-screen w-[min(85%,360px)] overflow-y-auto border-l border-white/10 bg-gradient-to-b from-[#0a1931] to-[#101d38] shadow-2xl transition-transform duration-500 ease-in-out md:hidden ${
+          menuOpen ? "translate-x-0" : "translate-x-full"
         }`}
       >
-        <div className="flex flex-col gap-8 mt-32 px-8 pb-10">
+        <div className="flex flex-col gap-5 px-7 pb-10 pt-28">
           {sections.map((section) => (
             <button
               key={section}
               onClick={() => scrollToSection(section)}
-              className="text-left py-4 px-6 text-xl font-semibold text-white rounded-2xl bg-white/5 hover:bg-white/10 hover:text-[#7A68F8] border border-white/10 hover:border-[#7A68F8]/30 transition-all duration-300 transform hover:translate-x-2 hover:shadow-lg"
+              className="rounded-2xl border border-white/10 bg-white/5 px-6 py-4 text-left text-lg font-semibold capitalize text-white transition-all duration-300 hover:translate-x-2 hover:border-[#7A68F8]/40 hover:bg-white/10 hover:text-[#a99bff]"
             >
-              {section.charAt(0).toUpperCase() + section.slice(1)}
+              {section}
             </button>
           ))}
-          
-          <div className="flex flex-col gap-4 mt-4">
+
+          <div className="mt-4 flex flex-col gap-4">
             <button
               onClick={() => scrollToSection("audit")}
-              className="w-full py-4 px-6 rounded-2xl border-2 border-white/80 text-white bg-gradient-to-r from-[#0a1931] to-[#1a2b4d] font-semibold text-lg transition-all duration-500 hover:shadow-[0_0_25px_rgba(122,104,248,0.5)] hover:border-[#7A68F8] hover:scale-105"
+              className="w-full rounded-2xl border-2 border-white/50 bg-white/5 px-6 py-4 text-lg font-semibold text-white transition hover:border-[#7A68F8]"
             >
               Free Audit
             </button>
-            
+
             <button
               onClick={() => scrollToSection("booking")}
-              className="w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-[#5b5bff] via-[#7A68F8] to-[#9b59b6] font-semibold text-lg text-white transition-all duration-500 hover:shadow-[0_0_30px_rgba(122,104,248,0.6)] hover:scale-105 hover:from-[#9b59b6] hover:via-[#7A68F8] hover:to-[#5b5bff]"
+              className="w-full rounded-2xl bg-gradient-to-r from-[#5b5bff] via-[#7A68F8] to-[#9b59b6] px-6 py-4 text-lg font-semibold text-white shadow-lg transition hover:scale-[1.02]"
             >
               Book a Call
             </button>
           </div>
         </div>
       </div>
-
-      {/* Click outside to close menu */}
-      {menuOpen && (
-        <div
-          onClick={() => setMenuOpen(false)}
-          className="fixed inset-0 bg-black/50 backdrop-blur-sm z-[80] md:hidden"
-        />
-      )}
-
-      {/* Wind animation keyframes */}
-      <style>{`
-        @keyframes wind {
-          0% { transform: translate(-50%, -100%) rotate(20deg); opacity: 0; }
-          40% { opacity: 0.8; }
-          100% { transform: translate(-50%, 150%) rotate(25deg); opacity: 0; }
-        }
-      `}</style>
-    </nav>
+    </>
   );
 };
 

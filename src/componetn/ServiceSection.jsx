@@ -1,171 +1,223 @@
-// src/components/ServiceSection.jsx
-import { motion } from "framer-motion";
-import { AiOutlineApi, AiOutlineTag, AiOutlineTags } from "react-icons/ai";
-import { FaFacebookF } from "react-icons/fa";
-import GoogleImg from "../assets/google.png";
-import Facebook from "../assets/meta.png";
-import Img from "../assets/img.png";
-import Image from "../assets/image2.png";
-import { SiBoeing, SiGoogleads, SiTiktok } from "react-icons/si";
-import { FaMeta } from "react-icons/fa6";
+
+import React from "react";
+import {
+  Camera,
+  Video,
+  Gift,
+  Users,
+  ArrowUpRight,
+  Aperture,
+  Star,
+} from "lucide-react";
 
 const services = [
   {
-    title: "Which ads generate revenue",
+    title: "Wedding Photography",
     description:
-      "Setup conversion tracking correctly to identify which campaign generates profit",
-    items: [
-      { name: "Facebook Ads", icon: <FaFacebookF />, color: "bg-[#3a1f2b]", percentage: "-22%" },
-      { name: "Google Ads", icon: <SiGoogleads />, color: "bg-green-600", percentage: "+67%" },
-      { name: "TikTok Ads", icon: <SiTiktok />, color: "bg-red-700", percentage: "-42%" },
-      { name: "Bing Ads", icon: <SiBoeing />, color: "bg-red-700", percentage: "-37%" },
-    ],
+      "Capture the beauty, emotions and unforgettable moments of your wedding with stunning professional photography.",
+    image:
+      "https://images.unsplash.com/photo-1537633552985-df8429e8048b?w=900",
+    icon: Camera,
   },
   {
-    img: GoogleImg,
-    title: "Google Ads Conversion Tracking",
+    title: "Wedding Cinematography",
     description:
-      "Set up Google Ads enhanced conversion tracking with dynamic remarketing tags.",
-    items: [
-      { name: "Conversion Tracking", icon: <AiOutlineTags /> },
-      { name: "Remarketing Tags", icon: <AiOutlineTag /> },
-      { name: "GDPR Compliant", icon: <AiOutlineTag /> },
-    ],
+      "Turn your wedding memories into stunning cinematic films that last forever.",
+    image:
+      "https://images.unsplash.com/photo-1519741497674-611481863552?w=900",
+    icon: Video,
   },
   {
-    img: Facebook,
-    title: "Facebook Pixel & Conversion API",
-    description: "Get 13% lower cost per result with proper Pixel & Conversion API setup.",
-    items: [
-      { name: "Conversion API", icon: <AiOutlineApi /> },
-      { name: "Facebook Pixel", icon: <FaMeta /> },
-    ],
-  },
-  {
-    img: Img,
-    title: "Server-side Tracking for 100% Data Accuracy",
+    title: "Birthday & Party Events",
     description:
-      "Server-side tracking bypasses ad blockers, iOS limits, and extends cookie lifetime for maximum data accuracy.",
-    items: [
-      { name: "Server Container", icon: <AiOutlineApi /> },
-      { name: "Enhanced Match", icon: <FaMeta /> },
-    ],
-  },
-  {
-    img: Image,
-    title: "Tracking & Analytics Setup for Your Website",
-    description:
-      "Setup paid ads conversion tracking for 3x better results — Google Ads, Meta Pixel, GA4, and more.",
-    items: [
-      { name: "Attribution Model", icon: <AiOutlineTags /> },
-      { name: "Cross-Platform Tracking", icon: <AiOutlineTag /> },
-    ],
+      "Capture the fun, excitement and special memories of birthdays and celebrations.",
+    image:
+      "https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?w=900",
+    icon: Gift,
   },
 ];
 
-// 🔹 Framer Motion animation variants
-const cardVariants = {
-  hidden: { opacity: 0, y: 40 },
-  visible: (i) => ({
-    opacity: 1,
-    y: 0,
-    transition: { delay: i * 0.2, duration: 0.6, ease: "easeOut" },
-  }),
-};
-
-function ServiceSection() {
-  const topRow = services.slice(0, 3);
-  const bottomRow = services.slice(3);
+const ServiceCard = ({ service }) => {
+  const Icon = service.icon;
 
   return (
-    <section className="py-16 bg-black text-white w-full overflow-hidden" id="services">
-      {/* Section Header */}
-      <motion.div
-        initial={{ opacity: 0, y: -40 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.8, ease: "easeOut" }}
-        viewport={{ once: true }}
-        className="text-center mb-14"
-      >
-        <h3 className="inline-block bg-gradient-to-r from-blue-500/10 via-purple-500/10 to-pink-500/30 text-white font-semibold px-6 py-2 rounded-full backdrop-blur-md border border-white/10 shadow-md text-lg tracking-wide">
-          Our Services
-        </h3>
+    <div className="group relative flex h-[350px] flex-col justify-end overflow-hidden rounded-2xl border border-yellow-500/30 bg-[#0b0b12] transition-all duration-500 hover:-translate-y-2 hover:border-red-500 hover:shadow-[0_0_30px_rgba(234,88,12,0.20)]">
 
-        <h1 className="text-4xl md:text-5xl font-extrabold mt-5 bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent">
-          Accurate Tracking, Better Decisions
-        </h1>
+      {/* Background Image */}
+      <img
+        src={service.image}
+        alt={service.title}
+        loading="lazy"
+        className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
+      />
 
-        <p className="text-gray-400 mt-4 max-w-2xl mx-auto text-lg leading-relaxed">
-          Unlock powerful insights with precise tracking setups for Google Analytics, Google Ads,
-          Meta Pixel, and server-side tracking — all fully GDPR compliant.
-        </p>
+      {/* Background Overlay */}
+      <div className="absolute inset-0 bg-gradient-to-t from-black via-black/75 to-black/10" />
 
-        <div className="w-24 h-[3px] bg-gradient-to-r from-blue-500 to-purple-500 mx-auto mt-6 rounded-full"></div>
-      </motion.div>
+      {/* Card Content */}
+      <div className="relative z-10 p-6">
 
-      {/* Service Cards */}
-      <div className="container mx-auto px-4 flex flex-col gap-10">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {topRow.map((service, idx) => (
-            <ServiceCard key={idx} service={service} idx={idx} />
-          ))}
+        {/* Icon + Title */}
+        <div className="mb-4 flex items-center gap-3">
+
+          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-yellow-400/40 bg-gradient-to-br from-red-600 to-red-500 text-yellow-300 shadow-lg shadow-red-600/30 transition-transform duration-300 group-hover:scale-110">
+            <Icon size={23} strokeWidth={2.2} />
+          </div>
+
+          <h3 className="text-lg font-extrabold leading-tight text-transparent bg-gradient-to-r from-yellow-300 via-amber-400 to-red-500 bg-clip-text sm:text-xl">
+            {service.title}
+          </h3>
+
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          {bottomRow.map((service, idx) => (
-            <ServiceCard key={idx + 3} service={service} idx={idx + 3} />
-          ))}
+        {/* Description + Arrow FIXED */}
+        <div className="flex items-end gap-3">
+
+          <p className="min-w-0 flex-1 text-sm leading-6 text-gray-200">
+            {service.description}
+          </p>
+
+          {/* Arrow Button */}
+          <button
+            type="button"
+            aria-label={`View ${service.title}`}
+            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-yellow-400/40 bg-gradient-to-br from-red-600 to-red-500 text-yellow-300 shadow-lg shadow-red-600/30 transition-all duration-300 hover:scale-110 hover:from-yellow-400 hover:to-amber-500 hover:text-red-700"
+          >
+            <ArrowUpRight size={23} strokeWidth={2.5} />
+          </button>
+
         </div>
+      </div>
+    </div>
+  );
+};
+
+const ServiceSection = () => {
+  return (
+    <section
+      id="services"
+      className="relative overflow-hidden bg-black px-4 py-20 text-white sm:px-8 lg:px-12"
+    >
+
+      {/* Background Glow */}
+      <div className="pointer-events-none absolute -left-40 top-20 h-96 w-96 rounded-full bg-red-600/10 blur-[120px]" />
+
+      <div className="pointer-events-none absolute -right-40 bottom-0 h-96 w-96 rounded-full bg-yellow-500/10 blur-[120px]" />
+
+      <div className="relative z-10 mx-auto max-w-7xl">
+
+        {/* Section Header */}
+        <div className="mb-12 text-center">
+
+          <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-yellow-500/40 bg-red-500/10 px-5 py-2 text-sm font-semibold text-yellow-300">
+            <Camera size={17} />
+            Our Services
+          </div>
+
+          <h2 className="text-3xl font-extrabold leading-tight text-white sm:text-4xl lg:text-5xl">
+            Every Moment Matters,{" "}
+            <span className="bg-gradient-to-r from-yellow-300 via-amber-400 to-red-500 bg-clip-text text-transparent">
+              Every Memory Lasts Forever
+            </span>
+          </h2>
+
+          <p className="mx-auto mt-5 max-w-2xl text-sm leading-7 text-gray-400 sm:text-base">
+            We provide professional photography and cinematic
+            videography services for weddings, special occasions
+            and all types of events.
+          </p>
+
+          <div className="mx-auto mt-7 flex items-center justify-center gap-3">
+            <div className="h-[2px] w-20 bg-gradient-to-r from-transparent to-yellow-400" />
+
+            <Aperture size={27} className="text-red-500" />
+
+            <div className="h-[2px] w-20 bg-gradient-to-l from-transparent to-red-500" />
+          </div>
+
+        </div>
+
+        {/* Service Cards */}
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+
+          {services.map((service) => (
+            <ServiceCard
+              key={service.title}
+              service={service}
+            />
+          ))}
+
+        </div>
+
+        {/* Corporate & Social Events */}
+        <div className="group relative mt-8 overflow-hidden rounded-2xl border border-yellow-500/30 bg-[#0b0b12] transition-all duration-500 hover:border-red-500 hover:shadow-[0_0_30px_rgba(234,88,12,0.15)]">
+
+          {/* Background Image */}
+          <img
+            src="https://images.unsplash.com/photo-1505373877841-8d25f7d46678?w=1600"
+            alt="Corporate and social events"
+            loading="lazy"
+            className="absolute inset-0 h-full w-full object-cover opacity-50 transition-transform duration-700 group-hover:scale-105"
+          />
+
+          <div className="absolute inset-0 bg-gradient-to-r from-black via-black/90 to-black/50" />
+
+          {/* Corporate Content */}
+          <div className="relative z-10 flex min-h-[300px] flex-col justify-center p-7 sm:p-12">
+
+            <div className="flex max-w-3xl items-start gap-5">
+
+              <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full border border-yellow-400/40 bg-gradient-to-br from-red-600 to-red-500 text-yellow-300 shadow-lg shadow-red-600/30">
+                <Users size={30} />
+              </div>
+
+              <div>
+                <h3 className="text-2xl font-extrabold sm:text-3xl">
+                  <span className="bg-gradient-to-r from-yellow-300 to-red-500 bg-clip-text text-transparent">
+                    Corporate & Social Events
+                  </span>
+                </h3>
+
+                <p className="mt-4 max-w-xl text-sm leading-7 text-gray-200 sm:text-base">
+                  Professional photography and video coverage
+                  for corporate programs, conferences, seminars
+                  and social gatherings.
+                </p>
+              </div>
+
+            </div>
+
+          </div>
+
+          {/* All Event Coverage */}
+          <div className="relative z-10 border-t border-yellow-500/30 bg-black/85 px-5 py-7 text-center backdrop-blur-md">
+
+            <h3 className="flex flex-wrap items-center justify-center gap-2 text-lg font-bold sm:text-xl">
+
+              <Star
+                size={23}
+                className="fill-yellow-400 text-yellow-400"
+              />
+
+              <span className="bg-gradient-to-r from-yellow-300 to-red-500 bg-clip-text text-transparent">
+                All Types of Event Coverage
+              </span>
+
+            </h3>
+
+            <p className="mx-auto mt-3 max-w-4xl text-sm leading-6 text-gray-300">
+              From engagements and anniversaries to concerts,
+              cultural programs and private events, we capture
+              every occasion with creativity and professionalism.
+            </p>
+
+          </div>
+
+        </div>
+
       </div>
     </section>
   );
-}
-
-// 🔹 Reusable Animated Card
-function ServiceCard({ service, idx }) {
-  return (
-    <motion.div
-      className="relative backdrop-blur-md border border-white/20 p-6 rounded-2xl shadow-lg hover:shadow-[0_0_25px_rgba(59,130,246,0.3)] transition-all duration-300 flex flex-col hover:-translate-y-2"
-      variants={cardVariants}
-      initial="hidden"
-      whileInView="visible"
-      viewport={{ once: true }}
-      custom={idx}
-    >
-      {/* Percent-based ads performance */}
-      {service.items.length > 0 && service.items[0].percentage && (
-        <div className="flex flex-col gap-2 mb-4">
-          {service.items.map((item, i) => (
-            <div
-              key={i}
-              className={`flex items-center justify-between p-2 rounded-md ${item.color}`}
-            >
-              <div className="flex items-center gap-2">
-                <span className="text-white text-xl">{item.icon}</span>
-                <span className="text-white">{item.name}</span>
-              </div>
-              <span className="font-semibold">{item.percentage}</span>
-            </div>
-          ))}
-        </div>
-      )}
-
-      {/* Image */}
-      {service.img && (
-        <motion.img
-          src={service.img}
-          alt={service.title}
-          className="w-[400px] h-[200px] object-contain mb-4 rounded-md mx-auto"
-          whileHover={{ scale: 1.05 }}
-          transition={{ duration: 0.3 }}
-        />
-      )}
-
-      {/* Text */}
-      <h3 className="text-xl font-bold mb-2 text-white">{service.title}</h3>
-      <p className="text-gray-300 leading-relaxed">{service.description}</p>
-    </motion.div>
-  );
-}
+};
 
 export default ServiceSection;

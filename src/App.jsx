@@ -2,15 +2,14 @@ import React from 'react'
 import HeroSection from './componetn/HeroSection'
 import AboutSection from './componetn/AboutSection'
 import ServiceSection from './componetn/ServiceSection'
-import Calendly from './componetn/Calendly'
 import ServicesSection from './componetn/ServicesSection'
-import ContactSection from './componetn/ContactSection'
-import FAQSection from './componetn/FAQSection'
 import CtaSection from './componetn/CtaSection'
 import FooterSection from './componetn/FooterSection'
 import Form from './componetn/Form'
 import PricingSection from './componetn/PricingSection'
 import Testimonials from './componetn/Testimonials'
+import TeamSection from './componetn/TeamSection'
+import VideoSection from './componetn/VideoSection'
 
 
 const App = () => {
@@ -21,12 +20,11 @@ const App = () => {
       <AboutSection/>
       <Form/>
       <ServiceSection/>
-      <Calendly/>
       <ServicesSection/>
-      <ContactSection/>
+       <VideoSection/>
+      <TeamSection/>
       <Testimonials/>
       <PricingSection/>
-      <FAQSection/>
       <CtaSection/>
       <FooterSection/>
     </div>
